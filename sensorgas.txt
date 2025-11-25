@@ -1,0 +1,22 @@
+int gas;\
+int piezo = 13;\
+int led = 8; // LED rojo conectado al pin digital 12\
+\
+void setup() \{\
+  pinMode(A0, INPUT);     // Entrada del sensor MQ-2\
+  pinMode(piezo, OUTPUT); // Salida buzzer\
+  pinMode(led, OUTPUT);   // Salida LED\
+\}\
+\
+void loop() \{\
+  gas = analogRead(A0);   // Leer el sensor\
+\
+  if (gas >= 600) \{       // Si se detecta gas\
+    tone(piezo, 523, 200);   // Sonar buzzer\
+    digitalWrite(led, HIGH); // Encender LED rojo\
+    delay(500);\
+  \} else \{\
+    noTone(piezo);          // Apagar buzzer\
+    digitalWrite(led, LOW); // Apagar LED rojo\
+  \}\
+\}}
